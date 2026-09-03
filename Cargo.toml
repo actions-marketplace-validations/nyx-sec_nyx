@@ -5,17 +5,32 @@ edition = "2024"
 rust-version = "1.88"
 description = "A multi-language static analysis tool for detecting security vulnerabilities"
 license = "GPL-3.0-or-later"
-authors = ["Eli Peter <elicpeter@example.com>"]
 homepage = "https://nyxsec.dev/scanner"
-repository = "https://github.com/elicpeter/nyx"
+repository = "https://github.com/nyx-sec/nyx"
 documentation = "https://nyxsec.dev/docs/nyx/"
 keywords = ["security", "vulnerability", "scanner", "static-analysis", "cli"]
 categories = ["security", "command-line-utilities", "development-tools", "parser-implementations", "text-processing"]
 readme = "README.md"
 default-run = "nyx"
 include = [
-    "/src/**",
-    "/tools/**",
+    # Deliberately extension-scoped rather than `/src/**` + `/tools/**`.  A
+    # bare recursive glob also matches editor and OS droppings (`.DS_Store`),
+    # and `include` overrides .gitignore, so those were being packaged into
+    # the published crate.  `exclude` cannot fix it: when `include` is set,
+    # Cargo ignores `exclude` entirely.
+    "/src/**/*.rs",
+    "/src/**/*.java",
+    "/src/**/*.toml",
+    "/src/**/*.sb",
+    "/src/server/assets/**/*.css",
+    "/src/server/assets/**/*.html",
+    "/src/server/assets/**/*.js",
+    "/src/server/assets/**/*.png",
+    "/src/server/assets/**/*.svg",
+    "/tools/**/*.rs",
+    "/tools/**/*.md",
+    "/tools/**/*.sh",
+    "/tools/**/*.toml",
     "/build.rs",
     "/Cargo.toml",
     "/Cargo.lock",
